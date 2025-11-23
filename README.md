@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+# Teleprompter Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Uma aplicação web de Teleprompter moderna com controle remoto em tempo real via WebSocket. Ideal para criadores de conteúdo, apresentações e estúdios.
 
-Currently, two official plugins are available:
+## 🚀 Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Sincronização em Tempo Real**: O que o controlador (Host) faz, o Prompter reflete instantaneamente.
+- **Controles Completos**:
+  - Play/Pause e ajuste de velocidade de rolagem.
+  - Tamanho da fonte e cores (fundo e texto).
+  - Alinhamento de texto (Esquerda, Centro, Direita).
+  - **Modo Espelho**: Inverte o texto horizontalmente para uso com espelhos de teleprompter profissionais.
+  - **Margem Lateral**: Ajuste a largura do texto para facilitar a leitura em monitores ultrawide.
+- **Multi-Dispositivo**: Controle pelo computador e leia no tablet/celular.
 
-## React Compiler
+## 🛠️ Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React, Vite, TailwindCSS, Lucide React.
+- **Backend**: Node.js, Express, Socket.io.
 
-## Expanding the ESLint configuration
+## 📦 Como Rodar
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Pré-requisitos
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js instalado.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Passo a Passo
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. **Instale as dependências**:
+   ```bash
+   npm install
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Inicie o Servidor Backend** (Responsável pela sincronização):
+   ```bash
+   node server/index.js
+   ```
+   _O servidor rodará na porta 3001._
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **Inicie o Frontend** (Em outro terminal):
+   ```bash
+   npm run dev
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4. **Acesse**:
+   - Abra o link fornecido pelo Vite (geralmente `http://localhost:5173`).
+   - Abra em duas abas/dispositivos diferentes.
+   - Em uma escolha **Host** (Controlador).
+   - Na outra escolha **Prompter** (Visualizador).
+   - Use o mesmo "Nome da Sala" em ambos.
+
+## 📱 Uso
+
+1. **Lobby**: Digite o nome da sala (ex: "Estudio1") e escolha sua função.
+2. **Host**: Cole seu roteiro, ajuste a aparência e controle a reprodução.
+3. **Prompter**: Coloque em tela cheia no seu dispositivo de leitura.
+
+---
+
+Desenvolvido com ❤️.
