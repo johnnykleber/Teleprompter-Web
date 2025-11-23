@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --scribe-bg: #1a1a1a;
+  --scribe-surface: #252525;
+  --scribe-text: #e0e0e0;
+  --scribe-accent: #d4af37;
+  /* Gold */
+  --scribe-accent-dim: #8a702a;
+  --scribe-border: #404040;
+}
+
+body {
+  background-color: var(--scribe-bg);
+  color: var(--scribe-text);
+  font-family: 'Source Serif 4', serif;
+  overflow: hidden;
+  /* Prevent scroll on mobile body */
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+/* Custom Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scribe Theme Utilities */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.scribe-panel {
+  background-color: var(--scribe-surface);
+  border: 1px solid var(--scribe-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.scribe-button {
+  background-color: transparent;
+  border: 1px solid var(--scribe-border);
+  color: var(--scribe-text);
+  transition: all 0.3s ease;
+}
+
+.scribe-button:hover {
+  border-color: var(--scribe-accent);
+  color: var(--scribe-accent);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+.scribe-button-primary {
+  background-color: var(--scribe-accent);
+  color: #1a1a1a;
+  border: 1px solid var(--scribe-accent);
+  font-weight: 600;
+}
+
+.scribe-button-primary:hover {
+  background-color: #b5952f;
+  border-color: #b5952f;
+}
+
+.scribe-input {
+  background-color: #151515;
+  border: 1px solid var(--scribe-border);
+  color: var(--scribe-text);
+  transition: border-color 0.3s ease;
+}
+
+.scribe-input:focus {
+  border-color: var(--scribe-accent);
+  outline: none;
+}
+
+/* Range Slider Styling */
+input[type=range] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--scribe-accent);
+  cursor: pointer;
+  margin-top: -6px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  border: 2px solid #1a1a1a;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: var(--scribe-border);
+  border-radius: 2px;
+}
+
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
